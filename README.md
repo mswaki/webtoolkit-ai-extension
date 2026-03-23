@@ -49,48 +49,7 @@ A Chrome extension to organize and navigate your favorite AI tools, creative app
 - **Hidden Extension:** On Windows, make sure the file is named `manifest.json` and not `manifest.json.txt` (enable "View > File name extensions" in Explorer).
 - **Corrupted File:** If you created the file manually, ensure it's valid JSON with straight quotes (`"`) not curly quotes (`”`).
 
-## File Structure
 
-```
-webtoolkit/
-├── manifest.json        # Extension configuration
-├── popup.html           # Main UI
-├── popup.js             # UI logic
-├── background.js        # Background service worker
-├── icons/
-│   ├── icon.svg         # Source icon
-│   ├── icon16.png       # 16x16 icon
-│   ├── icon32.png       # 32x32 icon
-│   ├── icon48.png       # 48x48 icon
-│   └── icon128.png      # 128x128 icon
-├── libs/
-│   └── jspdf.umd.min.js # PDF export library
-└── README.md            # This file
-```
-
-## Restoring the Custom Icon
-
-If you generated the icons using `generate_icons.html`, you can enable them in the extension:
-
-1. Open `manifest.json` in a text editor.
-2. Add the following code inside the JSON (before `"action"`):
-   ```json
-   "icons": {
-     "16": "icons/icon16.png",
-     "32": "icons/icon32.png",
-     "48": "icons/icon48.png",
-     "128": "icons/icon128.png"
-   },
-   ```
-3. Update the `"action"` section to include:
-   ```json
-   "default_icon": {
-     "16": "icons/icon16.png",
-     "32": "icons/icon32.png",
-     "48": "icons/icon48.png",
-     "128": "icons/icon128.png"
-   },
-   ```
 4. Reload the extension in `chrome://extensions/`.
 
 ## Usage
@@ -109,7 +68,7 @@ If you generated the icons using `generate_icons.html`, you can enable them in t
 
 ### Exporting Data
 - **JSON**: Click the green upload icon for backup
-- **PDF**: Click the red document icon for sharing
+
 
 ## Sample Sites Included
 
