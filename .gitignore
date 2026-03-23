@@ -1,0 +1,10 @@
+# Chrome Extension - WebToolkit
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+
+# Backup files
+*.json.bak
+backup_*.json
+WebToolkit_Backup_*.json

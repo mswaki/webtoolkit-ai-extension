@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate WebToolkit Icons</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #0f0f1a;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            background: rgba(30, 30, 50, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 500px;
+        }
+        h1 {
+            background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .preview {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        canvas {
+            background: transparent;
+            border: 1px dashed rgba(255,255,255,0.2);
+            border-radius: 4px;
+        }
+        button {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        p {
+            color: #888;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .instructions {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Icon Generator</h1>
+        <p>Chrome requires PNG icons. This tool will generate them from the SVG source.</p>
+        
+        <div class="preview">
+            <div id="canvases"></div>
+        </div>
+
+        <button onclick="downloadAll()">Download All Icons</button>
+
+        <div class="instructions">
+            <strong>Instructions:</strong>
+            <ol>
+                <li>Click "Download All Icons"</li>
+                <li>Save the files to the <code>icons</code> folder in your extension</li>
+                <li>Uncomment the "icons" section in <code>manifest.json</code></li>
+                <li>Reload the extension</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Hidden SVG Source -->
+    <svg id="sourceSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" style="display:none">
+        <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#6366f1"/>
+                <stop offset="100%" style="stop-color:#8b5cf6"/>
+            </linearGradient>
+        </defs>
+        <rect width="128" height="128" rx="28" fill="url(#grad)"/>
+        <g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M68 52a16 16 0 00-22.6 0l-16 16a16 16 0 1022.6 22.6l4.4-4.4"/>
+            <path d="M60 76a16 16 0 0022.6 0l16-16a16 16 0 10-22.6-22.6l-4.4 4.4"/>
+        </g>
+    </svg>
+
+    <script>
+        const sizes = [16, 32, 48, 128];
+        const svgString = new XMLSerializer().serializeToString(document.getElementById('sourceSvg'));
+        const svgBlob = new Blob([svgString], {type: 'image/svg+xml;charset=utf-8'});
+        const url = URL.createObjectURL(svgBlob);
+        
+        const img = new Image();
+        img.onload = function() {
+            sizes.forEach(size => {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, size, size);
+                
+                // Add to preview
+                document.getElementById('canvases').appendChild(canvas);
+                
+                // Store data url for download
+                canvas.dataset.downloadUrl = canvas.toDataURL('image/png');
+                canvas.dataset.filename = `icon${size}.png`;
+            });
+            URL.revokeObjectURL(url);
+        };
+        img.src = url;
+
+        function downloadAll() {
+            const canvases = document.querySelectorAll('canvas');
+            canvases.forEach(canvas => {
+                const link = document.createElement('a');
+                link.download = canvas.dataset.filename;
+                link.href = canvas.dataset.downloadUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+        }
+    </script>
+</body>
+</html>

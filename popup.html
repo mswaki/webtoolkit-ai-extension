@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebToolkit</title>
+
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+      --bg-dark: #0f0f1a;
+      --bg-card: rgba(30, 30, 50, 0.6);
+      --bg-card-hover: rgba(40, 40, 70, 0.8);
+      --border: rgba(255, 255, 255, 0.1);
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Hide scrollbars completely while preserving functionality */
+    ::-webkit-scrollbar {
+      display: none; 
+    }
+    
+    * {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+
+    body {
+      width: 480px;
+      height: 580px;
+      background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+      color: var(--text-main);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Header */
+    .header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(15, 15, 26, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--primary-gradient);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+    }
+
+    .logo-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: white;
+      fill: none;
+    }
+
+    .logo-text {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      color: var(--text-muted);
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--text-main);
+    }
+
+    .icon-btn.primary {
+      background: var(--primary-gradient);
+      border: none;
+      color: white;
+    }
+
+    .icon-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    /* Search */
+    .search-container {
+      flex-shrink: 0;
+      padding: 10px 16px 0;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box > svg:first-child {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      stroke: var(--text-muted);
+      fill: none;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      transition: all 0.2s;
+    }
+
+    .search-clear:hover {
+      color: white;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .search-clear svg {
+      width: 10px;
+      height: 10px;
+      stroke: currentColor;
+    }
+
+    /* Categories */
+    .categories {
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 16px;
+      margin: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .category-tab {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .category-tab:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--text-main);
+    }
+
+    .category-tab.active {
+      background: var(--primary-gradient);
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+      transform: scale(1.05);
+    }
+
+    .category-tab.matched {
+      background: rgba(99, 102, 241, 0.3);
+      border-color: rgba(99, 102, 241, 0.5);
+      animation: pulse-match 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-match {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+      50% { box-shadow: 0 0 8px 2px rgba(99, 102, 241, 0.6); }
+    }
+
+    .category-count {
+      display: none; /* Hide count for cleaner look */
+    }
+
+    /* Search suggestions/hints */
+    .search-hints {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px 0;
+      font-size: 9px;
+    }
+
+    .search-hint {
+      background: rgba(99, 102, 241, 0.2);
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .search-hint:hover {
+      background: rgba(99, 102, 241, 0.4);
+    }
+
+    /* Sites Grid - Square Layout */
+    .sites-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 16px 12px;
+      min-height: 0;
+    }
+
+    .sites-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .site-card {
+      aspect-ratio: 1 / 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .site-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: rgba(99, 102, 241, 0.4);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .site-card .edit-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border: none;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .site-card:hover .edit-btn {
+      opacity: 1;
+    }
+
+    .site-card .edit-btn svg {
+      width: 10px;
+      height: 10px;
+      stroke: #fff;
+    }
+
+    .site-favicon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.2);
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .site-name {
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-align: center;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.2s;
+      line-height: 1.2;
+    }
+
+    .site-card:hover .site-name {
+      color: var(--text-main);
+    }
+
+    .site-host {
+      display: none; /* Hide URL for cleaner look */
+    }
+
+    /* Add Category Btn */
+    .add-category-btn {
+      display: none; /* Hide from main view to save space */
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #1e1e2e;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      width: 90%;
+      max-width: 340px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-title { font-size: 16px; font-weight: 600; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+    
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: white;
+      font-size: 13px;
+    }
+    
+    .form-input:focus { border-color: var(--primary); outline: none; }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    
+    .btn-primary { background: var(--primary-gradient); color: white; }
+    .btn-danger { background: rgba(239, 68, 68, 0.2); color: #ef4444; margin-top: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e1e2e;
+      border: 1px solid var(--primary);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+    
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Settings Modal Styles */
+    .settings-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 15px;
+      background: rgba(0,0,0,0.2);
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    .settings-tab {
+      flex: 1;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .settings-tab:hover {
+      color: var(--text-main);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .settings-tab.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .settings-content {
+      flex: 1;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    .settings-content.hidden {
+      display: none;
+    }
+
+    .settings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .settings-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .settings-item:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .settings-item-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .settings-item-icon img {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+    }
+
+    .settings-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .settings-item-name {
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .settings-item-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .settings-item-delete {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 4px;
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .settings-item-delete:hover {
+      background: rgba(239, 68, 68, 0.3);
+    }
+
+    .settings-item.protected .settings-item-delete {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .settings-search {
+      margin-bottom: 10px;
+    }
+
+    .settings-search .form-input {
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .support-link {
+      font-size: 10px;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      margin-top: 2px;
+      transition: color 0.2s;
+    }
+    .support-link:hover {
+      color: var(--primary);
+    }
+
+    .footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .footer-link:hover {
+      color: #fff;
+    }
+
+    .footer-support {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .footer-support:hover {
+      color: #818cf8;
+    }
+
+    .footer {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 16px;
+      font-size: 10px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+
+    .logo-column {
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/>
+        </svg>
+      </div>
+      <div class="logo-column">
+        <span class="logo-text">WebToolkit</span>
+        <a href="https://buymeacoffee.com/pksmartunew" target="_blank" class="support-link">☕ Support this tool</a>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn primary" id="quickAddBtn" title="Add Page">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m8-8H4"/></svg>
+      </button>
+      <button class="icon-btn" id="exportJsonBtn" title="Backup">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+      </button>
+      <button class="icon-btn" id="importJsonBtn" title="Restore">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+      </button>
+      <input type="file" id="importInput" accept=".json" style="display:none">
+
+      <!-- Hidden Add Category Trigger (accessible via search or bottom of list if needed) -->
+      <button class="icon-btn" id="addCategoryBtn" title="Add Category">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" title="Settings">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Search -->
+  <div class="search-container">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Try: design, ai, video, code, agent...">
+      <div class="search-clear" id="searchClear" title="Clear">
+        <svg viewBox="0 0 24 24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </div>
+    </div>
+    <div class="search-hints" id="searchHints">
+      <span class="search-hint" data-query="design">design</span>
+      <span class="search-hint" data-query="ai">ai</span>
+      <span class="search-hint" data-query="video">video</span>
+      <span class="search-hint" data-query="code">code</span>
+      <span class="search-hint" data-query="agent">agent</span>
+      <span class="search-hint" data-query="write">write</span>
+      <span class="search-hint" data-query="audio">audio</span>
+      <span class="search-hint" data-query="research">research</span>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="categories" id="categoriesContainer"></div>
+
+  <!-- Sites Grid -->
+  <div class="sites-container">
+    <div class="sites-grid" id="sitesGrid"></div>
+    <div class="empty-state hidden" id="emptyState">
+      <p>No sites found</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <a href="features.html" target="_blank" class="footer-link">
+      <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+      Features Guide
+    </a>
+    <div>☕ <a href="https://buymeacoffee.com/pksmartunew" target="_blank" class="footer-support">Support this tool</a></div>
+  </div>
+
+  <!-- Site Modal -->
+  <div class="modal-overlay" id="siteModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Add Site</h3>
+        <button class="icon-btn" id="modalClose" style="border:none;">✕</button>
+      </div>
+
+      <div class="current-page-preview" id="currentPagePreview" style="display:flex; gap:10px; margin-bottom:15px; padding:10px; background:rgba(255,255,255,0.05); border-radius:8px; align-items:center;">
+        <img id="previewFavicon" src="" style="width:24px; height:24px;">
+        <div style="flex:1; overflow:hidden;">
+          <div id="previewTitle" style="font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+          <div id="previewUrl" style="font-size:10px; color:#666;"></div>
+        </div>
+        <button id="grabPageBtn" style="background:var(--primary); border:none; color:white; padding:4px 8px; border-radius:4px; font-size:10px; cursor:pointer;">Grab</button>
+      </div>
+
+      <form id="siteForm">
+        <input type="hidden" id="siteId">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-input" id="siteName" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">URL</label>
+          <input type="url" class="form-input" id="siteUrl" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-select" id="siteCategory" required></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" id="siteDesc" rows="2"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" id="saveBtn">Save</button>
+        <button type="button" class="btn btn-danger hidden" id="deleteBtn">Delete</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Modal -->
+  <div class="modal-overlay" id="categoryModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">New Category</h3>
+        <button class="icon-btn" id="categoryModalClose" style="border:none;">✕</button>
+      </div>
+      <form id="categoryForm">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-input" id="categoryName" placeholder="e.g., Productivity" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Icon (Emoji)</label>
+          <input type="text" class="form-input" id="categoryIcon" placeholder="🚀" maxlength="2" style="text-align:center; font-size:20px;">
+        </div>
+        <button type="submit" class="btn btn-primary">Create</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal" style="max-width: 400px; max-height: 500px; display: flex; flex-direction: column;">
+      <div class="modal-header">
+        <h3 class="modal-title">Settings</h3>
+        <button class="icon-btn" id="settingsModalClose" style="border:none;">✕</button>
+      </div>
+      
+      <!-- Settings Tabs -->
+      <div class="settings-tabs">
+        <button class="settings-tab active" data-tab="categories">Categories</button>
+        <button class="settings-tab" data-tab="sites">Sites</button>
+        <button class="settings-tab" data-tab="danger">Danger Zone</button>
+      </div>
+      
+      <!-- Categories Tab -->
+      <div class="settings-content" id="categoriesTab">
+        <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">Click the × to delete a category. Sites in that category will be moved to "All".</p>
+        <div class="settings-list" id="categoriesList"></div>
+      </div>
+      
+      <!-- Sites Tab -->
+      <div class="settings-content hidden" id="sitesTab">
+        <div class="settings-search">
+          <input type="text" class="form-input" id="settingsSiteSearch" placeholder="Search sites to delete...">
+        </div>
+        <p style="font-size: 11px; color: var(--text-muted); margin: 10px 0;">Click the × to delete a site.</p>
+        <div class="settings-list" id="sitesList"></div>
+      </div>
+      
+      <!-- Danger Zone Tab -->
+      <div class="settings-content hidden" id="dangerTab">
+        <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 15px;">These actions cannot be undone. Consider exporting your data first.</p>
+        <button class="btn btn-danger" id="clearAllSitesBtn" style="margin-bottom: 10px;">
+          🗑️ Delete All Sites
+        </button>
+        <button class="btn btn-danger" id="resetCategoriesBtn" style="margin-bottom: 10px;">
+          🔄 Reset Categories to Default
+        </button>
+        <button class="btn btn-danger" id="resetAllBtn">
+          ⚠️ Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toastMessage">Success</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

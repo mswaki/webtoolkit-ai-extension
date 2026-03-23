@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebToolkit - Chrome Extension | AI & Creative Tools Navigator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass {
+            background: rgba(30, 30, 50, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glow {
+            box-shadow: 0 0 60px rgba(99, 102, 241, 0.3);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.8); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 min-h-screen text-white">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                    </svg>
+                </div>
+                <span class="text-xl font-bold gradient-text">WebToolkit</span>
+            </div>
+            <a href="#install" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 font-semibold transition-all">
+                Install Extension
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-sm mb-8">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                Chrome Extension for Creators & Developers
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                Organize Your <span class="gradient-text">AI Tools</span><br>Like Never Before
+            </h1>
+            
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto mb-10">
+                Instantly capture, categorize, and navigate between your favorite AI tools, creative apps, and development resources. One click, zero friction.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#install" class="pulse-glow px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 font-semibold text-lg transition-all flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm0 22C6.5 22 2 17.5 2 12S6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/>
+                        <circle cx="12" cy="12" r="4"/>
+                    </svg>
+                    Add to Chrome - Free
+                </a>
+                <a href="#features" class="px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 font-semibold text-lg transition-all border border-white/10">
+                    See Features
+                </a>
+            </div>
+        </div>
+        
+        <!-- Preview Image -->
+        <div class="max-w-4xl mx-auto mt-16">
+            <div class="glass rounded-2xl p-2 glow float">
+                <div class="bg-slate-900 rounded-xl overflow-hidden">
+                    <!-- Simulated Extension Preview -->
+                    <div class="bg-slate-800 px-4 py-3 flex items-center justify-between border-b border-slate-700">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                                </svg>
+                            </div>
+                            <span class="font-bold gradient-text">WebToolkit</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <!-- Search -->
+                        <div class="bg-slate-800/50 rounded-xl px-4 py-3 flex items-center gap-3 mb-4">
+                            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                            <span class="text-slate-500 text-sm">Search tools...</span>
+                        </div>
+                        <!-- Categories -->
+                        <div class="flex gap-2 mb-4 overflow-x-auto pb-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-medium whitespace-nowrap">🌐 All</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 text-xs whitespace-nowrap">🎨 Design</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 text-xs whitespace-nowrap">🖼️ AI Image Gen</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 text-xs whitespace-nowrap">🎬 Image to Video</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 text-xs whitespace-nowrap">💻 Vibe Coding</span>
+                        </div>
+                        <!-- Grid -->
+                        <div class="grid grid-cols-4 gap-3">
+                            <div class="bg-slate-800/50 rounded-xl p-3 border border-slate-700/50">
+                                <div class="w-9 h-9 rounded-lg bg-slate-700 mb-2 flex items-center justify-center text-lg">🎨</div>
+                                <div class="text-xs font-semibold">Figma</div>
+                                <div class="text-[10px] text-slate-500">figma.com</div>
+                            </div>
+                            <div class="bg-slate-800/50 rounded-xl p-3 border border-slate-700/50">
+                                <div class="w-9 h-9 rounded-lg bg-slate-700 mb-2 flex items-center justify-center text-lg">🖼️</div>
+                                <div class="text-xs font-semibold">Midjourney</div>
+                                <div class="text-[10px] text-slate-500">midjourney.com</div>
+                            </div>
+                            <div class="bg-slate-800/50 rounded-xl p-3 border border-slate-700/50">
+                                <div class="w-9 h-9 rounded-lg bg-slate-700 mb-2 flex items-center justify-center text-lg">🎬</div>
+                                <div class="text-xs font-semibold">Runway</div>
+                                <div class="text-[10px] text-slate-500">runwayml.com</div>
+                            </div>
+                            <div class="bg-slate-800/50 rounded-xl p-3 border border-slate-700/50">
+                                <div class="w-9 h-9 rounded-lg bg-slate-700 mb-2 flex items-center justify-center text-lg">💻</div>
+                                <div class="text-xs font-semibold">Cursor</div>
+                                <div class="text-[10px] text-slate-500">cursor.com</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Built for <span class="gradient-text">Creative Workflows</span></h2>
+                <p class="text-slate-400 text-lg">Everything you need to manage your growing collection of AI tools</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="feature-card glass rounded-2xl p-8 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">One-Click Capture</h3>
+                    <p class="text-slate-400">Grab any webpage instantly with its favicon, title, and URL. No more copy-pasting links.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card glass rounded-2xl p-8 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Smart Categories</h3>
+                    <p class="text-slate-400">Pre-built categories for AI tools, design apps, video editors, and more. Create custom ones too!</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card glass rounded-2xl p-8 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-orange-500 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Export Anywhere</h3>
+                    <p class="text-slate-400">Export your collection to JSON for backup, or PDF for sharing with your team.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card glass rounded-2xl p-8 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Instant Search</h3>
+                    <p class="text-slate-400">Find any tool in milliseconds. Search across names, URLs, and descriptions.</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card glass rounded-2xl p-8 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Keyboard Shortcuts</h3>
+                    <p class="text-slate-400">Ctrl+Shift+S to quick-add. Ctrl+Shift+W to open. Built for speed.</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card glass rounded-2xl p-8 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">50+ Starter Tools</h3>
+                    <p class="text-slate-400">Pre-loaded with the best AI tools: Midjourney, Runway, Cursor, Suno, and many more.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Showcase -->
+    <section class="py-20 px-6 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Pre-Built <span class="gradient-text">Categories</span></h2>
+                <p class="text-slate-400 text-lg">Organized for the modern creative workflow</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-3">
+                <span class="px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium">💬 Chatbots</span>
+                <span class="px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium">🔀 Multi-LLM</span>
+                <span class="px-5 py-3 rounded-xl bg-gradient-to-r from-pink-600 to-orange-500 text-white font-medium">🦾 Agentic AI</span>
+                <span class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-medium">✍️ Writing AI</span>
+                <span class="px-5 py-3 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-medium">🎯 Design AI</span>
+                <span class="px-5 py-3 rounded-xl bg-slate-800 text-white font-medium">🎨 Design</span>
+                <span class="px-5 py-3 rounded-xl bg-slate-800 text-white font-medium">🖼️ AI Image Gen</span>
+                <span class="px-5 py-3 rounded-xl bg-slate-800 text-white font-medium">🎬 Image to Video</span>
+                <span class="px-5 py-3 rounded-xl bg-slate-800 text-white font-medium">🧊 Text to 3D</span>
+                <span class="px-5 py-3 rounded-xl bg-slate-800 text-white font-medium">📹 Video</span>
+                <span class="px-5 py-3 rounded-xl bg-slate-800 text-white font-medium">📦 Assets</span>
+                <span class="px-5 py-3 rounded-xl bg-slate-800 text-white font-medium">💻 Vibe Coding</span>
+                <span class="px-5 py-3 rounded-xl bg-slate-800 text-white font-medium">🎵 Music</span>
+                <span class="px-5 py-3 rounded-xl bg-slate-800 text-white font-medium">🎙️ Audio AI</span>
+                <span class="px-5 py-3 rounded-xl bg-slate-800 text-white font-medium">🤖 AI Agents</span>
+                <span class="px-5 py-3 rounded-xl bg-slate-800 text-white font-medium">⚡ Productivity</span>
+                <span class="px-5 py-3 rounded-xl bg-slate-800 text-white font-medium">🔬 Research</span>
+                <span class="px-5 py-3 rounded-xl bg-slate-800 text-white font-medium">📰 News</span>
+                <span class="px-5 py-3 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 font-medium">+ Add Custom</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Install Section -->
+    <section id="install" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass rounded-3xl p-10 md:p-14 text-center glow">
+                <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center mx-auto mb-8">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                    </svg>
+                </div>
+                
+                <h2 class="text-4xl font-bold mb-4">Install WebToolkit</h2>
+                <p class="text-slate-400 text-lg mb-8 max-w-xl mx-auto">
+                    Get started in under a minute. Free forever, no account needed.
+                </p>
+                
+                <div class="glass rounded-2xl p-6 text-left mb-8">
+                    <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-sm">1</span>
+                        Developer Mode Installation
+                    </h3>
+                    <ol class="space-y-3 text-slate-300 ml-9">
+                        <li>Download this extension folder</li>
+                        <li>Go to <code class="bg-slate-800 px-2 py-1 rounded">chrome://extensions/</code></li>
+                        <li>Enable <strong>"Developer mode"</strong> (top right toggle)</li>
+                        <li>Click <strong>"Load unpacked"</strong></li>
+                        <li>Select the extension folder</li>
+                        <li>Pin the extension for easy access!</li>
+                    </ol>
+                </div>
+                
+                <div class="text-sm text-slate-500">
+                    <strong>Note:</strong> You'll need to download jsPDF library and generate icon PNGs. See README.md for details.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                    </svg>
+                </div>
+                <span class="font-semibold gradient-text">WebToolkit</span>
+            </div>
+            <div class="flex flex-col md:items-end items-center gap-2 text-sm text-center md:text-right">
+                <p class="text-slate-500">
+                    Built for creators and developers navigating the AI era
+                </p>
+                <a href="https://buymeacoffee.com/pksmartunew" target="_blank" class="text-indigo-400 hover:text-indigo-300 transition-colors inline-flex items-center gap-1.5 font-medium">
+                    ☕ Support this tool
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
