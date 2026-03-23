@@ -37,17 +37,8 @@ A Chrome extension to organize and navigate your favorite AI tools, creative app
    - Open the folder. You should see `manifest.json` directly inside it.
    - If you see another folder inside (like `bookmark-manager-extension-main`), go into that folder. The `manifest.json` must be in the root of the folder you select in Chrome.
 
-3. **Generate Icons (Optional but Recommended)**
-   - Open the `generate_icons.html` file in your browser.
-   - Click "Download All Icons".
-   - Move the downloaded PNG files into the `icons` folder.
-   - *Note: The extension will load fine without this, but will have a default icon.*
 
-4. **Download PDF Library**
-   - Download [jspdf.umd.min.js](https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js).
-   - Save it to `libs/jspdf.umd.min.js`.
-
-5. **Load in Chrome**
+3. **Load in Chrome**
    - Open Chrome and go to `chrome://extensions/`
    - Enable **"Developer mode"** (toggle in top right)
    - Click **"Load unpacked"**
